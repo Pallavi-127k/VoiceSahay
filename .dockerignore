@@ -1,0 +1,27 @@
+# Gradle cache
+.gradle/
+.gradle-cache/
+
+# Build outputs
+build/
+app/build/
+
+# Android local configuration
+local.properties
+
+# IDE files
+.idea/
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Sensitive files
+.env
+*.jks
+*.keystore
+
+# Temporary files
+*.tmp
+*.log

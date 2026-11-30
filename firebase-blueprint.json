@@ -1,0 +1,302 @@
+{
+  "entities": {
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Stores authenticated user profile metadata (UID, email, display name, creation timestamp) and accessibility preferences for VoiceSahay.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Authenticated Firebase user UID."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase user UID (owner identifier)."
+        },
+        "email": {
+          "type": "string",
+          "description": "Authenticated user email address from Google Sign-In."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name from Google Sign-In."
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["en", "hi", "kn"],
+          "description": "Preferred UI and voice guidance language code."
+        },
+        "slowSpeech": {
+          "type": "boolean",
+          "description": "Whether spoken guidance uses slower playback speed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of first-login profile creation via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["uid", "userId", "preferredLanguage", "slowSpeech", "createdAt", "updatedAt"]
+    },
+    "FormSession": {
+      "title": "FormSession",
+      "description": "Temporary guided form-filling session metadata without raw sensitive ID images.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "formTitle": {
+          "type": "string",
+          "description": "Detected title of the physical form."
+        },
+        "formCategory": {
+          "type": "string",
+          "enum": ["Government", "Banking", "Hospital", "Education", "General"],
+          "description": "Detected category of the form."
+        },
+        "languageCode": {
+          "type": "string",
+          "enum": ["en", "hi", "kn"],
+          "description": "Active guidance language code."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["in_progress", "paused", "reviewing", "completed"],
+          "description": "Current session lifecycle state."
+        },
+        "sensitiveDetected": {
+          "type": "boolean",
+          "description": "Whether sensitive form content was flagged during screening."
+        },
+        "consentGranted": {
+          "type": "boolean",
+          "description": "Explicit user privacy consent flag."
+        },
+        "totalFields": {
+          "type": "integer",
+          "description": "Total recognized fields on the form."
+        },
+        "completedFields": {
+          "type": "integer",
+          "description": "Number of user-confirmed fields."
+        },
+        "skippedFields": {
+          "type": "integer",
+          "description": "Number of skipped fields."
+        },
+        "uncertainFields": {
+          "type": "integer",
+          "description": "Number of fields flagged as uncertain."
+        },
+        "currentFieldIndex": {
+          "type": "integer",
+          "description": "Zero-based index of the active guided field."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of session creation via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "formTitle",
+        "formCategory",
+        "languageCode",
+        "status",
+        "sensitiveDetected",
+        "consentGranted",
+        "totalFields",
+        "completedFields",
+        "skippedFields",
+        "uncertainFields",
+        "currentFieldIndex",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FormFieldItem": {
+      "title": "FormFieldItem",
+      "description": "Individual detected form field with multilingual questions, coordinates, and confirmed answer.",
+      "type": "object",
+      "properties": {
+        "fieldId": {
+          "type": "string",
+          "description": "Normalized identifier for the field."
+        },
+        "fieldOrder": {
+          "type": "integer",
+          "description": "Sequential order of the field on the form."
+        },
+        "label": {
+          "type": "string",
+          "description": "Detected printed label from the physical form."
+        },
+        "normalizedLabel": {
+          "type": "string",
+          "description": "Lowercased normalized label for OCR matching."
+        },
+        "fieldType": {
+          "type": "string",
+          "enum": ["text", "date", "phone", "pincode", "checkbox", "signature", "number", "address"],
+          "description": "Semantic type of the form field for format validation."
+        },
+        "questionEn": {
+          "type": "string",
+          "description": "Simple conversational question in English."
+        },
+        "questionHi": {
+          "type": "string",
+          "description": "Simple conversational question in Hindi."
+        },
+        "questionKn": {
+          "type": "string",
+          "description": "Simple conversational question in Kannada."
+        },
+        "explanationEn": {
+          "type": "string",
+          "description": "Plain-language explanation in English."
+        },
+        "explanationHi": {
+          "type": "string",
+          "description": "Plain-language explanation in Hindi."
+        },
+        "explanationKn": {
+          "type": "string",
+          "description": "Plain-language explanation in Kannada."
+        },
+        "writingGuidanceEn": {
+          "type": "string",
+          "description": "Where and how to write the answer on paper in English."
+        },
+        "writingGuidanceHi": {
+          "type": "string",
+          "description": "Where and how to write the answer on paper in Hindi."
+        },
+        "writingGuidanceKn": {
+          "type": "string",
+          "description": "Where and how to write the answer on paper in Kannada."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "skipped", "uncertain"],
+          "description": "Field guidance completion status."
+        },
+        "answerValue": {
+          "type": "string",
+          "description": "User-confirmed answer text."
+        },
+        "uncertain": {
+          "type": "boolean",
+          "description": "Whether OCR or location detection was uncertain."
+        },
+        "requiredField": {
+          "type": "boolean",
+          "description": "Whether the physical form marks this field as required."
+        },
+        "uncertaintyReason": {
+          "type": "string",
+          "description": "Human-readable reason if field detection is uncertain."
+        },
+        "ocrText": {
+          "type": "string",
+          "description": "Matched OCR text snippet near the field."
+        },
+        "confidence": {
+          "type": "number",
+          "description": "Detection confidence score (0.0 to 1.0)."
+        },
+        "xMin": {
+          "type": "number",
+          "description": "Normalized left coordinate (0.0 to 1.0)."
+        },
+        "yMin": {
+          "type": "number",
+          "description": "Normalized top coordinate (0.0 to 1.0)."
+        },
+        "xMax": {
+          "type": "number",
+          "description": "Normalized right coordinate (0.0 to 1.0)."
+        },
+        "yMax": {
+          "type": "number",
+          "description": "Normalized bottom coordinate (0.0 to 1.0)."
+        },
+        "sourceImageWidth": {
+          "type": "integer",
+          "description": "Source image pixel width."
+        },
+        "sourceImageHeight": {
+          "type": "integer",
+          "description": "Source image pixel height."
+        },
+        "pageIndex": {
+          "type": "integer",
+          "description": "Zero-based page index for multi-page forms."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "fieldOrder",
+        "label",
+        "fieldType",
+        "questionEn",
+        "questionHi",
+        "questionKn",
+        "explanationEn",
+        "explanationHi",
+        "explanationKn",
+        "writingGuidanceEn",
+        "writingGuidanceHi",
+        "writingGuidanceKn",
+        "status",
+        "answerValue",
+        "uncertain",
+        "requiredField",
+        "uncertaintyReason",
+        "xMin",
+        "yMin",
+        "xMax",
+        "yMax",
+        "pageIndex",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "User preferences document keyed by authenticated Firebase UID."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/FormSession" },
+      "description": "Temporary guided form session owned by the user."
+    },
+    "/users/{userId}/sessions/{sessionId}/fields/{fieldId}": {
+      "schema": { "$ref": "#/entities/FormFieldItem" },
+      "description": "Individual form field items belonging to a guided session."
+    }
+  }
+}

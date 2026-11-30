@@ -1,0 +1,11 @@
+services:
+  voicesahay-android:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: voicesahay-android
+    volumes:
+      - .:/workspace
+      - ./docker-config/local.properties:/workspace/local.properties
+    working_dir: /workspace
+    command: ./gradlew assembleDebug

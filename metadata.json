@@ -1,0 +1,6 @@
+{
+  "name": "VoiceSahay",
+  "description": "Multilingual voice-first AI assistant that helps users understand physical forms, answer questions in Kannada, Hindi, or English, and locate exact fields on the photographed paper.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

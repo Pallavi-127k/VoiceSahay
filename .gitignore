@@ -1,0 +1,48 @@
+# Android Studio / IDE
+.idea/
+.aistudio/
+*.iml
+
+# Gradle
+.gradle/
+.kotlin/
+build/
+app/build/
+
+# Local Android configuration
+local.properties
+
+# Signing keys - never upload
+debug.keystore
+*.keystore
+*.jks
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Native build outputs
+.externalNativeBuild/
+.cxx/
+
+# Generated files
+captures/
+*.log
+*-debug.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Firebase service account credentials
+*-service-account*.json
+
+# Docker local configuration
+docker-config/
+
+# Firebase configuration
+google-services.json
+
+# Private credentials
+credentials/

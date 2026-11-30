@@ -1,0 +1,217 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny all access by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidLanguage(lang) {
+      return lang in ['en', 'hi', 'kn'];
+    }
+
+    function isValidCoord(v) {
+      return v is number && v >= 0.0 && v <= 1.0;
+    }
+
+    function isValidUserPreferences(data, userId) {
+      return data.uid == userId &&
+             data.userId == userId &&
+             (!('email' in data) || (data.email is string && data.email.size() <= 254)) &&
+             (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 120)) &&
+             isValidLanguage(data.preferredLanguage) &&
+             data.slowSpeech is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidFormSession(data, userId) {
+      return data.userId == userId &&
+             data.formTitle is string && data.formTitle.size() >= 1 && data.formTitle.size() <= 160 &&
+             data.formCategory in ['Government', 'Banking', 'Hospital', 'Education', 'General'] &&
+             isValidLanguage(data.languageCode) &&
+             data.status in ['in_progress', 'paused', 'reviewing', 'completed'] &&
+             data.sensitiveDetected is bool &&
+             data.consentGranted is bool &&
+             data.consentGranted == true &&
+             data.totalFields is int && data.totalFields >= 0 && data.totalFields <= 50 &&
+             data.completedFields is int && data.completedFields >= 0 && data.completedFields <= 50 &&
+             data.skippedFields is int && data.skippedFields >= 0 && data.skippedFields <= 50 &&
+             data.uncertainFields is int && data.uncertainFields >= 0 && data.uncertainFields <= 50 &&
+             data.currentFieldIndex is int && data.currentFieldIndex >= 0 && data.currentFieldIndex <= 50 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidFormField(data) {
+      return (!('fieldId' in data) || isValidId(data.fieldId)) &&
+             data.fieldOrder is int && data.fieldOrder >= 0 && data.fieldOrder <= 50 &&
+             data.label is string && data.label.size() >= 1 && data.label.size() <= 160 &&
+             (!('normalizedLabel' in data) || (data.normalizedLabel is string && data.normalizedLabel.size() <= 160)) &&
+             data.fieldType in ['text', 'date', 'phone', 'pincode', 'checkbox', 'signature', 'number', 'address'] &&
+             data.questionEn is string && data.questionEn.size() <= 400 &&
+             data.questionHi is string && data.questionHi.size() <= 400 &&
+             data.questionKn is string && data.questionKn.size() <= 400 &&
+             data.explanationEn is string && data.explanationEn.size() <= 600 &&
+             data.explanationHi is string && data.explanationHi.size() <= 600 &&
+             data.explanationKn is string && data.explanationKn.size() <= 600 &&
+             data.writingGuidanceEn is string && data.writingGuidanceEn.size() <= 400 &&
+             data.writingGuidanceHi is string && data.writingGuidanceHi.size() <= 400 &&
+             data.writingGuidanceKn is string && data.writingGuidanceKn.size() <= 400 &&
+             data.status in ['pending', 'confirmed', 'skipped', 'uncertain'] &&
+             data.answerValue is string && data.answerValue.size() <= 500 &&
+             data.uncertain is bool &&
+             data.requiredField is bool &&
+             data.uncertaintyReason is string && data.uncertaintyReason.size() <= 300 &&
+             (!('ocrText' in data) || (data.ocrText is string && data.ocrText.size() <= 300)) &&
+             (!('confidence' in data) || isValidCoord(data.confidence)) &&
+             isValidCoord(data.xMin) &&
+             isValidCoord(data.yMin) &&
+             isValidCoord(data.xMax) &&
+             isValidCoord(data.yMax) &&
+             data.xMax >= data.xMin &&
+             data.yMax >= data.yMin &&
+             (!('sourceImageWidth' in data) || (data.sourceImageWidth is int && data.sourceImageWidth >= 0 && data.sourceImageWidth <= 20000)) &&
+             (!('sourceImageHeight' in data) || (data.sourceImageHeight is int && data.sourceImageHeight >= 0 && data.sourceImageHeight <= 20000)) &&
+             data.pageIndex is int && data.pageIndex >= 0 && data.pageIndex <= 20 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    // User profile & preferences (PII strictly isolated to owner)
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll(['uid', 'userId', 'preferredLanguage', 'slowSpeech', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['uid', 'userId', 'email', 'displayName', 'preferredLanguage', 'slowSpeech', 'createdAt', 'updatedAt']) &&
+                       isValidUserPreferences(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserPreferences(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       (!('uid' in existing()) || incoming().uid == existing().uid) &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'uid', 'email', 'displayName', 'preferredLanguage', 'slowSpeech', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      // Temporary Guided Form Sessions
+      match /sessions/{sessionId} {
+        allow get: if isOwner(userId) && isValidId(sessionId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(sessionId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'formTitle', 'formCategory', 'languageCode', 'status',
+                           'sensitiveDetected', 'consentGranted', 'totalFields',
+                           'completedFields', 'skippedFields', 'uncertainFields',
+                           'currentFieldIndex', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'formTitle', 'formCategory', 'languageCode', 'status',
+                           'sensitiveDetected', 'consentGranted', 'totalFields',
+                           'completedFields', 'skippedFields', 'uncertainFields',
+                           'currentFieldIndex', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidFormSession(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(sessionId) &&
+                         isValidFormSession(incoming(), userId) &&
+                         existing().status != 'completed' &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().consentGranted == existing().consentGranted &&
+                         (
+                           (incoming().diff(existing()).affectedKeys().hasOnly([
+                             'languageCode', 'status', 'completedFields', 'skippedFields',
+                             'uncertainFields', 'currentFieldIndex', 'updatedAt'
+                           ]))
+                         );
+
+        allow delete: if isOwner(userId) && isValidId(sessionId);
+
+        // Individual Guided Fields in a Session
+        match /fields/{fieldId} {
+          allow get: if isOwner(userId) && isValidId(sessionId) && isValidId(fieldId);
+          allow list: if isOwner(userId) && isValidId(sessionId);
+
+          allow create: if isOwner(userId) &&
+                           isValidId(sessionId) &&
+                           isValidId(fieldId) &&
+                           incoming().keys().hasAll([
+                             'fieldOrder', 'label', 'fieldType',
+                             'questionEn', 'questionHi', 'questionKn',
+                             'explanationEn', 'explanationHi', 'explanationKn',
+                             'writingGuidanceEn', 'writingGuidanceHi', 'writingGuidanceKn',
+                             'status', 'answerValue', 'uncertain', 'requiredField',
+                             'uncertaintyReason',
+                             'xMin', 'yMin', 'xMax', 'yMax',
+                             'pageIndex', 'createdAt', 'updatedAt'
+                           ]) &&
+                           incoming().keys().hasOnly([
+                             'fieldId', 'fieldOrder', 'label', 'normalizedLabel', 'fieldType',
+                             'questionEn', 'questionHi', 'questionKn',
+                             'explanationEn', 'explanationHi', 'explanationKn',
+                             'writingGuidanceEn', 'writingGuidanceHi', 'writingGuidanceKn',
+                             'status', 'answerValue', 'uncertain', 'requiredField',
+                             'uncertaintyReason', 'ocrText', 'confidence',
+                             'xMin', 'yMin', 'xMax', 'yMax',
+                             'sourceImageWidth', 'sourceImageHeight',
+                             'pageIndex', 'createdAt', 'updatedAt'
+                           ]) &&
+                           isValidFormField(incoming()) &&
+                           (
+                             exists(/databases/$(database)/documents/users/$(userId)/sessions/$(sessionId)) ||
+                             existsAfter(/databases/$(database)/documents/users/$(userId)/sessions/$(sessionId))
+                           );
+
+          allow update: if isOwner(userId) &&
+                           isValidId(sessionId) &&
+                           isValidId(fieldId) &&
+                           isValidFormField(incoming()) &&
+                           incoming().createdAt == existing().createdAt &&
+                           get(/databases/$(database)/documents/users/$(userId)/sessions/$(sessionId)).data.status != 'completed' &&
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'status', 'answerValue', 'uncertain', 'uncertaintyReason',
+                             'xMin', 'yMin', 'xMax', 'yMax', 'confidence', 'updatedAt'
+                           ]);
+
+          allow delete: if isOwner(userId) && isValidId(sessionId) && isValidId(fieldId);
+        }
+      }
+    }
+  }
+}

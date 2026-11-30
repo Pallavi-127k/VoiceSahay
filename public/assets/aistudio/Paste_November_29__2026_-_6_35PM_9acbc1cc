@@ -1,0 +1,733 @@
+System
+Build
+ Render End 
+18:31:38.278
+Backend
+Log
+ Environment variables updated. Dev server not running. 
+18:31:39.207
+Backend
+Log
+ CONNECTED 
+18:31:39.919
+Backend
+Log
+ Starting build... 
+18:31:41.835
+Backend
+Log
+ Starting a Gradle Daemon (subsequent builds will be faster) 
+18:31:45.426
+Backend
+Log
+ Calculating task graph as no cached configuration is available for tasks: assembleDebug 
+18:32:00.096
+Android
+Log
+ 11-29 13:01:43.317 5619 I/icesahay.krvpxm: Late-enabling -Xcheck:jni 
+18:32:00.096
+Android
+Log
+ 11-29 13:01:43.355 5619 I/icesahay.krvpxm: Using CollectorTypeCMC GC. 
+18:32:00.096
+Android
+Debug
+ 11-29 13:01:43.405 5619 D/nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok 
+18:32:00.096
+Android
+Warning
+ 11-29 13:01:43.563 5619 W/ziparchive: Unable to open '/data/app/~~UXXoFoMgxBZdIZXntfrvIA==/com.aistudio.voicesahay.krvpxm-OiZVuS0cmX0FAUaAA55Lag==/base.dm': No such file or directory
+Unable to open '/data/app/~~UXXoFoMgxBZdIZXntfrvIA==/com.aistudio.voicesahay.krvpxm-OiZVuS0cmX0FAUaAA55Lag==/base.dm': No such file or directory 
+18:32:00.096
+Android
+Debug
+ 11-29 13:01:44.420 5619 D/nativeloader: Configuring clns-7 for other apk /data/app/~~UXXoFoMgxBZdIZXntfrvIA==/com.aistudio.voicesahay.krvpxm-OiZVuS0cmX0FAUaAA55Lag==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~UXXoFoMgxBZdIZXntfrvIA==/com.aistudio.voicesahay.krvpxm-OiZVuS0cmX0FAUaAA55Lag==/lib/arm64:/data/app/~~UXXoFoMgxBZdIZXntfrvIA==/com.aistudio.voicesahay.krvpxm-OiZVuS0cmX0FAUaAA55Lag==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.aistudio.voicesahay.krvpxm 
+18:32:00.096
+Android
+Debug
+ 11-29 13:01:44.438 5619 V/GraphicsEnvironment: Currently set values for:
+angle_gl_driver_selection_pkgs=[]
+angle_gl_driver_selection_values=[]
+Global.Settings values are invalid: number of packages: 0, number of values: 0
+Neither updatable production driver nor prerelease driver is supported. 
+18:32:00.096
+Android
+Log
+ 11-29 13:01:44.495 5619 I/FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT] 
+18:32:00.096
+Android
+Log
+ 11-29 13:01:44.508 5619 I/FirebaseInitProvider: FirebaseApp initialization successful 
+18:32:00.096
+Android
+Debug
+ 11-29 13:01:44.609 5619 D/AppCheckInit: App Check debug secret configured successfully. 
+18:32:00.096
+Android
+Debug
+ 11-29 13:01:44.616 5619 D/AppCheckInit: DebugAppCheckProviderFactory installed. 
+18:32:00.096
+Android
+Debug
+ 11-29 13:01:44.620 5619 D/com.google.firebase.appcheck.debug.internal.DebugAppCheckProvider: Firebase App Check debug token: 6739f9c2-d9dd-44cb-8d41-e84ee7a73c41
+
+To use this token for app debugging, register it with your project.
+
+You can do so in the Firebase Console: 
+https://console.firebase.google.com/project/gen-lang-client-0463986213/appcheck/apps?selectedAppId=1:224180733766:android:09475d8cae1c4412ca4747
+
+Or using the Firebase CLI: 
+firebase appcheck:debugtokens:create 6739f9c2-d9dd-44cb-8d41-e84ee7a73c41 --project gen-lang-client-0463986213 --app 1:224180733766:android:09475d8cae1c4412ca4747
+
+Note: To keep your project secure, please revoke and delete this token using the 
+Firebase Console or the CLI (`firebase appcheck:debugtokens:delete`) when you finish debugging.
+
+Warning: This debug token is a secret and should not be shared or uploaded to source code.
+
+Debug Token Guide: https://firebase.google.com/docs/app-check/ios/debug-provider
+Firebase CLI install instructions: https://firebase.google.com/docs/cli 
+18:32:00.096
+Android
+Warning
+ 11-29 13:01:44.699 5619 W/HWUI    : Unknown dataspace 0 
+18:32:00.096
+Android
+Log
+ 11-29 13:01:45.148 5619 I/icesahay.krvpxm: Compiler allocated 5250KB to compile void android.view.ViewRootImpl.performTraversals() 
+18:32:00.096
+Android
+Log
+ 11-29 13:01:45.401 5619 I/EGL_emulation: Opening libGLESv1_CM_emulation.so
+Opening libGLESv2_emulation.so 
+18:32:00.096
+Android
+Warning
+ 11-29 13:01:45.427 5619 W/HWUI    : Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without... 
+18:32:00.096
+Android
+Warning
+ 11-29 13:01:45.435 5619 W/HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS 
+18:32:00.096
+Android
+Log
+ 11-29 13:01:45.481 5619 I/Gralloc4: mapper 4.x is not supported 
+18:32:00.096
+Android
+Log
+ 11-29 13:01:45.784 5619 I/Choreographer: Skipped 59 frames!  The application may be doing too much work on its main thread. 
+18:32:00.096
+Android
+Log
+ 11-29 13:01:46.012 5619 I/HWUI    : Davey! duration=1142ms; Flags=1, FrameTimelineVsyncId=24904, IntendedVsync=223265783194, Vsync=223265783194, InputEventId=0, HandleInputStart=223275539604, AnimationStart=223275540271, PerformTraversalsStart=223275540646, DrawStart=224058714730, FrameDeadline=223282449860, FrameInterval=223275534396, FrameStartTime=16666666, SyncQueued=224070453396, SyncStart=224072609855, IssueDrawCommandsStart=224074342396, SwapBuffers=224144885021, FrameCompleted=224410830355, DequeueBufferDuration=3333, QueueBufferDuration=250916, GpuCompleted=224410830355, SwapBuffersCompleted=224155197688, DisplayPresentTime=72904372626980942, CommandSubmissionCompleted=224144885021,  
+18:32:00.096
+Android
+Log
+ 11-29 13:01:46.081 5619 I/CredManProvService: GetCredentialResponse error returned from framework 
+18:32:00.096
+Android
+Debug
+ 11-29 13:01:46.943 5619 D/EGL_emulation: app_time_stats: avg=129.88ms min=9.12ms max=520.44ms count=9 
+18:32:00.096
+Android
+Debug
+ 11-29 13:01:49.635 5619 D/ProfileInstaller: Installing profile for com.aistudio.voicesahay.krvpxm 
+18:32:50.429
+Backend
+Log
+ > Task :app:generateDebugAssets UP-TO-DATE 
+18:32:50.485
+Backend
+Log
+ > Task :app:preBuild UP-TO-DATE 
+18:32:50.485
+Backend
+Log
+ > Task :app:preDebugBuild UP-TO-DATE 
+18:32:50.485
+Backend
+Log
+ > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE 
+18:32:50.542
+Backend
+Log
+ > Task :app:processDebugGoogleServices 
+18:32:50.542
+Backend
+Log
+ > Task :app:generateDebugResources 
+18:32:50.542
+Backend
+Log
+ > Task :app:generateDebugBuildConfig 
+18:32:50.542
+Backend
+Log
+ > Task :app:kspDebugKotlin SKIPPED 
+18:32:50.738
+Backend
+Log
+ > Task :app:packageDebugResources 
+18:32:54.136
+Backend
+Log
+ > Task :app:javaPreCompileDebug 
+18:32:54.136
+Backend
+Log
+ > Task :app:desugarDebugFileDependencies 
+18:32:55.349
+Backend
+Log
+ > Task :app:checkDebugAarMetadata 
+18:32:55.350
+Backend
+Log
+ > Task :app:mapDebugSourceSetPaths 
+18:32:56.235
+Backend
+Log
+ > Task :app:mergeDebugAssets 
+18:32:56.375
+Backend
+Log
+ > Task :app:compressDebugAssets 
+18:32:56.425
+Backend
+Log
+ > Task :app:processDebugNavigationResources 
+18:32:56.426
+Backend
+Log
+ > Task :app:createDebugCompatibleScreenManifests 
+18:32:56.426
+Backend
+Log
+ > Task :app:checkDebugDuplicateClasses 
+18:32:56.528
+Backend
+Log
+ > Task :app:compileDebugNavigationResources 
+18:32:58.596
+Backend
+Log
+ > Task :app:parseDebugLocalResources 
+18:33:00.049
+Android
+Debug
+ 11-29 13:02:39.843 5619 D/EGL_emulation: app_time_stats: avg=52868.98ms min=52868.98ms max=52868.98ms count=1 
+18:33:00.050
+Android
+Debug
+ 11-29 13:02:40.903 5619 D/EGL_emulation: app_time_stats: avg=15.66ms min=0.88ms max=90.46ms count=30 
+18:33:00.050
+Android
+Debug
+ 11-29 13:02:41.923 5619 D/EGL_emulation: app_time_stats: avg=24.55ms min=4.74ms max=65.85ms count=18 
+18:33:00.050
+Android
+Debug
+ 11-29 13:02:43.053 5619 D/EGL_emulation: app_time_stats: avg=36.17ms min=10.29ms max=75.77ms count=19 
+18:33:00.050
+Android
+Debug
+ 11-29 13:02:44.109 5619 D/EGL_emulation: app_time_stats: avg=31.77ms min=8.39ms max=59.29ms count=17 
+18:33:00.050
+Android
+Debug
+ 11-29 13:02:44.550 5619 D/VRI[MainActivity]: visibilityChanged oldVisibility=true newVisibility=false 
+18:33:00.201
+Backend
+Log
+ > Task :app:generateDebugRFile 
+18:33:07.775
+Backend
+Log
+ > Task :app:mergeLibDexDebug 
+18:33:07.872
+Backend
+Log
+ > Task :app:extractDeepLinksDebug 
+18:33:09.471
+Backend
+Log
+ > Task :app:mergeDebugResources 
+18:33:26.517
+Backend
+Log
+ > Task :app:mergeExtDexDebug 
+18:33:30.171
+Backend
+Log
+ > Task :app:compileDebugKotlin 
+18:33:38.292
+Backend
+Log
+ > Task :app:processDebugMainManifest 
+18:33:39.473
+Backend
+Log
+ > Task :app:mergeDebugJniLibFolders 
+18:34:18.003
+Backend
+Log
+ > Task :app:processDebugManifest 
+18:34:18.003
+Backend
+Log
+ > Task :app:processDebugManifestForPackage 
+18:34:20.087
+Android
+Log
+ 11-29 13:04:04.720 5619 I/EGL_emulation: Opening libGLESv1_CM_emulation.so
+Opening libGLESv2_emulation.so 
+18:34:20.087
+Android
+Warning
+ 11-29 13:04:04.732 5619 W/HWUI    : Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without... 
+18:34:20.087
+Android
+Warning
+ 11-29 13:04:04.733 5619 W/HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS 
+18:34:20.087
+Android
+Log
+ 11-29 13:04:05.335 5619 I/Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread. 
+18:34:20.087
+Android
+Debug
+ 11-29 13:04:06.378 5619 D/EGL_emulation: app_time_stats: avg=27.71ms min=1.11ms max=76.39ms count=21 
+18:34:20.087
+Android
+Debug
+ 11-29 13:04:07.416 5619 D/EGL_emulation: app_time_stats: avg=36.39ms min=2.77ms max=79.63ms count=19 
+18:34:20.087
+Android
+Log
+ 11-29 13:04:07.850 5619 I/CredManProvService: GetCredentialResponse returned from framework 
+18:34:20.087
+Android
+Warning
+ 11-29 13:04:08.013 5619 W/System  : Ignoring header X-Firebase-Locale because its value was null. 
+18:34:20.087
+Android
+Debug
+ 11-29 13:04:08.181 5619 D/TrafficStats: tagSocket(114) with statsTag=0xffffffff, statsUid=-1 
+18:34:20.087
+Android
+Debug
+ 11-29 13:04:08.426 5619 D/EGL_emulation: app_time_stats: avg=29.04ms min=3.14ms max=111.86ms count=24 
+18:34:20.087
+Android
+Debug
+ 11-29 13:04:08.777 5619 D/TrafficStats: tagSocket(117) with statsTag=0xffffffff, statsUid=-1 
+18:34:20.087
+Android
+Warning
+ 11-29 13:04:08.946 5619 W/System  : Ignoring header X-Firebase-Locale because its value was null. 
+18:34:20.087
+Android
+Debug
+ 11-29 13:04:09.217 5619 D/FirebaseAuth: Notifying id token listeners about user ( CN1iLmRDxwN7TURrcz7PMX6nNc43 ).
+Notifying auth state listeners about user ( CN1iLmRDxwN7TURrcz7PMX6nNc43 ). 
+18:34:20.087
+Android
+Log
+ 11-29 13:04:09.312 5619 I/TextToSpeech: Sucessfully bound to com.google.android.tts 
+18:34:20.087
+Android
+Warning
+ 11-29 13:04:09.355 5619 W/DynamiteModule: Local module descriptor class for com.google.android.gms.providerinstaller.dynamite not found. 
+18:34:20.087
+Android
+Log
+ 11-29 13:04:09.382 5619 I/DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:0 and remote module com.google.android.gms.providerinstaller.dynamite:0 
+18:34:20.087
+Android
+Warning
+ 11-29 13:04:09.382 5619 W/ProviderInstaller: Failed to load providerinstaller module: No acceptable module com.google.android.gms.providerinstaller.dynamite found. Local version is 0 and remote version is 0. 
+18:34:20.087
+Android
+Debug
+ 11-29 13:04:09.406 5619 D/ApplicationLoaders: Returning zygote-cached class loader: /system/framework/org.apache.http.legacy.jar 
+18:34:20.087
+Android
+Log
+ 11-29 13:04:09.409 5619 I/icesahay.krvpxm: Waiting for a blocking GC ClassLinker 
+18:34:20.087
+Android
+Debug
+ 11-29 13:04:09.417 5619 D/nativeloader: Configuring clns-8 for other apk /system/framework/com.android.location.provider.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~UxylvYE0FNTpW0wB0uhgZw==/com.google.android.gms-nMlPMElUDWstJWjokmZ3IA==/lib/arm64:/data/app/~~UxylvYE0FNTpW0wB0uhgZw==/com.google.android.gms-nMlPMElUDWstJWjokmZ3IA==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+Configuring clns-9 for other apk /system/framework/com.android.media.remotedisplay.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~UxylvYE0FNTpW0wB0uhgZw==/com.google.android.gms-nMlPMElUDWstJWjokmZ3IA==/lib/arm64:/data/app/~~UxylvYE0FNTpW0wB0uhgZw==/com.google.android.gms-nMlPMElUDWstJWjokmZ3IA==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms 
+18:34:20.087
+Android
+Debug
+ 11-29 13:04:09.421 5619 D/ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar 
+18:34:20.087
+Android
+Debug
+ 11-29 13:04:09.426 5619 D/nativeloader: Configuring clns-10 for other apk /data/app/~~UxylvYE0FNTpW0wB0uhgZw==/com.google.android.gms-nMlPMElUDWstJWjokmZ3IA==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~UxylvYE0FNTpW0wB0uhgZw==/com.google.android.gms-nMlPMElUDWstJWjokmZ3IA==/lib/arm64:/data/app/~~UxylvYE0FNTpW0wB0uhgZw==/com.google.android.gms-nMlPMElUDWstJWjokmZ3IA==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms 
+18:34:20.087
+Android
+Log
+ 11-29 13:04:09.427 5619 I/icesahay.krvpxm: Waiting for a blocking GC ClassLinker 
+18:34:20.087
+Android
+Log
+ 11-29 13:04:09.540 5619 I/icesahay.krvpxm: Background concurrent mark compact GC freed 3439KB AllocSpace bytes, 17(692KB) LOS objects, 49% free, 6367KB/12MB, paused 435us,1.273ms total 198.391ms 
+18:34:20.087
+Android
+Log
+ 11-29 13:04:09.555 5619 I/icesahay.krvpxm: WaitForGcToComplete blocked ClassLinker on Background for 146.021ms 
+18:34:20.087
+Android
+Warning
+ 11-29 13:04:09.555 5619 W/icesahay.krvpxm: Verification of kotlin.Unit com.example.ui.screens.WelcomeHomeScreenKt.$r8$lambda$2PiNIoFTROMPaH7B_3EbsVCFr-A(com.example.ui.strings.LocalizedStrings, kotlin.jvm.functions.Function0, com.example.model.SupportedLanguage, kotlin.jvm.functions.Function1, androidx.compose.foundation.lazy.LazyItemScope, androidx.compose.runtime.Composer, int) took 146.243ms (34.19 bytecodes/s) (2328B approximate peak alloc) 
+18:34:20.087
+Android
+Warning
+ 11-29 13:04:09.577 5619 W/icesahay.krvpxm: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/GoogleTTS/GoogleTTS.apk' with 1 weak references 
+18:34:20.087
+Android
+Log
+ 11-29 13:04:09.579 5619 I/icesahay.krvpxm: WaitForGcToComplete blocked ClassLinker on ClassLinker for 152.123ms 
+18:34:20.087
+Android
+Warning
+ 11-29 13:04:09.625 5619 W/icesahay.krvpxm: Accessing hidden method Ldalvik/system/VMStack;->getStackClass2()Ljava/lang/Class; (unsupported, reflection, allowed) 
+18:34:20.087
+Android
+Log
+ 11-29 13:04:09.641 5619 I/hjmt    : Unable to retrieve flag snapshot for com.google.android.gms.providerinstaller#com.aistudio.voicesahay.krvpxm, using defaults. 
+18:34:20.087
+Android
+Log
+ 11-29 13:04:09.664 5619 I/ProviderInstaller: Installed default security provider AndroidOpenSSL (via CompatProvider) 
+18:34:20.087
+Android
+Warning
+ 11-29 13:04:09.673 5619 W/hjmt    : Failed to update snapshot for com.google.android.gms.providerinstaller#com.aistudio.voicesahay.krvpxm flags may be stale.
+java.io.IOException: Unable to create parent directories of /data/user/0/com.google.android.gms/files/phenotype/shared/com.google.android.gms.providerinstaller#com.aistudio.voicesahay.krvpxm.pb
+at igiy.c(:com.google.android.gms@264330035@26.43.30 (260400-1006944126):36)
+at hjuk.call(:com.google.android.gms@264330035@26.43.30 (260400-1006944126):19)
+at ilku.a(:com.google.android.gms@264330035@26.43.30 (260400-1006944126):3)
+at ilju.run(:com.google.android.gms@264330035@26.43.30 (260400-1006944126):18)
+at ilkv.run(:com.google.android.gms@264330035@26.43.30 (260400-1006944126):5)
+at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:307)
+at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+at java.lang.Thread.run(Thread.java:1012) 
+18:34:20.087
+Android
+Debug
+ 11-29 13:04:09.755 5619 D/EGL_emulation: app_time_stats: avg=27.09ms min=0.96ms max=494.46ms count=32 
+18:34:20.087
+Android
+Log
+ 11-29 13:04:09.759 5619 I/TextToSpeech: Connected to TTS engine 
+18:34:20.087
+Android
+Log
+ 11-29 13:04:09.782 5619 I/TextToSpeech: Setting up the connection to TTS engine... 
+18:34:20.087
+Android
+Debug
+ 11-29 13:04:09.838 5619 D/TrafficStats: tagSocket(124) with statsTag=0xffffffff, statsUid=-1 
+18:34:20.087
+Android
+Debug
+ 11-29 13:04:10.784 5619 D/EGL_emulation: app_time_stats: avg=9.03ms min=1.20ms max=41.31ms count=46 
+18:34:20.087
+Android
+Debug
+ 11-29 13:04:11.819 5619 D/EGL_emulation: app_time_stats: avg=7.67ms min=1.29ms max=17.10ms count=48 
+18:34:20.087
+Android
+Debug
+ 11-29 13:04:16.939 5619 D/EGL_emulation: app_time_stats: avg=716.07ms min=1.83ms max=4970.23ms count=7 
+18:34:20.356
+Backend
+Log
+ > Task :app:mergeDebugNativeLibs 
+18:34:20.679
+Backend
+Log
+ > Task :app:stripDebugDebugSymbols 
+18:34:20.679
+Backend
+Log
+ Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so, libimage_processing_util_jni.so, libsurface_util_jni.so. Run with --info option to learn more. 
+18:34:20.679
+Backend
+Log
+ > Task :app:validateSigningDebug 
+18:34:20.731
+Backend
+Log
+ > Task :app:writeDebugAppMetadata 
+18:34:20.732
+Backend
+Log
+ > Task :app:writeDebugSigningConfigVersions 
+18:34:22.448
+Backend
+Log
+ > Task :app:processDebugResources 
+18:34:40.031
+Android
+Debug
+ 11-29 13:04:19.794 5619 D/EGL_emulation: app_time_stats: avg=74.29ms min=1.43ms max=1979.65ms count=33 
+18:34:40.031
+Android
+Debug
+ 11-29 13:04:28.696 5619 D/EGL_emulation: app_time_stats: avg=208.64ms min=1.23ms max=7960.50ms count=40 
+18:34:40.031
+Android
+Warning
+ 11-29 13:04:29.085 5619 W/HWUI    : Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without... 
+18:34:40.031
+Android
+Warning
+ 11-29 13:04:29.086 5619 W/HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS 
+18:34:40.031
+Android
+Debug
+ 11-29 13:04:32.781 5619 D/EGL_emulation: app_time_stats: avg=84.43ms min=1.12ms max=3197.34ms count=42 
+18:35:00.072
+Android
+Debug
+ 11-29 13:04:39.167 5619 D/EGL_emulation: app_time_stats: avg=159.77ms min=1.73ms max=5511.69ms count=37 
+18:35:00.073
+Android
+Debug
+ 11-29 13:04:39.619 5619 D/TrafficStats: tagSocket(130) with statsTag=0xffffffff, statsUid=-1 
+18:35:00.073
+Android
+Debug
+ 11-29 13:04:40.173 5619 D/EGL_emulation: app_time_stats: avg=10.40ms min=1.73ms max=29.76ms count=44 
+18:35:00.073
+Android
+Debug
+ 11-29 13:04:41.187 5619 D/EGL_emulation: app_time_stats: avg=3.49ms min=0.63ms max=15.25ms count=60 
+18:35:00.073
+Android
+Debug
+ 11-29 13:04:42.201 5619 D/EGL_emulation: app_time_stats: avg=5.61ms min=0.71ms max=11.73ms count=59 
+18:35:00.073
+Android
+Debug
+ 11-29 13:04:43.213 5619 D/EGL_emulation: app_time_stats: avg=5.34ms min=0.84ms max=12.72ms count=59 
+18:35:00.073
+Android
+Debug
+ 11-29 13:04:44.222 5619 D/EGL_emulation: app_time_stats: avg=5.95ms min=0.83ms max=15.31ms count=60 
+18:35:00.073
+Android
+Debug
+ 11-29 13:04:45.223 5619 D/EGL_emulation: app_time_stats: avg=6.42ms min=0.69ms max=16.30ms count=59 
+18:35:00.073
+Android
+Debug
+ 11-29 13:04:46.223 5619 D/EGL_emulation: app_time_stats: avg=5.77ms min=0.84ms max=12.91ms count=60 
+18:35:00.073
+Android
+Debug
+ 11-29 13:04:47.237 5619 D/EGL_emulation: app_time_stats: avg=4.32ms min=0.93ms max=12.94ms count=59 
+18:35:00.073
+Android
+Debug
+ 11-29 13:04:48.237 5619 D/EGL_emulation: app_time_stats: avg=3.91ms min=0.60ms max=12.58ms count=59 
+18:35:00.073
+Android
+Debug
+ 11-29 13:04:49.248 5619 D/EGL_emulation: app_time_stats: avg=7.27ms min=0.70ms max=20.03ms count=59 
+18:35:00.073
+Android
+Debug
+ 11-29 13:04:50.251 5619 D/EGL_emulation: app_time_stats: avg=7.07ms min=0.81ms max=17.55ms count=59 
+18:35:00.073
+Android
+Debug
+ 11-29 13:04:51.264 5619 D/EGL_emulation: app_time_stats: avg=5.56ms min=0.97ms max=15.04ms count=59 
+18:35:00.073
+Android
+Debug
+ 11-29 13:04:52.272 5619 D/EGL_emulation: app_time_stats: avg=5.34ms min=0.83ms max=13.78ms count=61 
+18:35:00.073
+Android
+Debug
+ 11-29 13:04:53.273 5619 D/EGL_emulation: app_time_stats: avg=4.43ms min=0.72ms max=16.38ms count=59 
+18:35:00.073
+Android
+Debug
+ 11-29 13:04:54.273 5619 D/EGL_emulation: app_time_stats: avg=5.65ms min=0.97ms max=12.51ms count=60 
+18:35:00.073
+Android
+Debug
+ 11-29 13:04:55.282 5619 D/EGL_emulation: app_time_stats: avg=5.50ms min=0.81ms max=13.78ms count=58 
+18:35:00.073
+Android
+Debug
+ 11-29 13:04:56.287 5619 D/EGL_emulation: app_time_stats: avg=5.09ms min=0.96ms max=15.63ms count=59 
+18:35:00.073
+Android
+Debug
+ 11-29 13:04:57.288 5619 D/EGL_emulation: app_time_stats: avg=4.13ms min=0.72ms max=12.28ms count=59 
+18:35:04.500
+Backend
+Log
+ > Task :app:compileDebugKotlin 
+18:35:04.500
+Backend
+Log
+ w: file:///app/applet/app/src/main/java/com/example/data/FirestoreSessionRepository.kt:103:47 Unchecked cast of 'Map<String, Any?>' to 'Map<String, Any>'. 
+18:35:04.500
+Backend
+Log
+ w: file:///app/applet/app/src/main/java/com/example/ui/screens/GuidedFillingScreen.kt:198:43 'val Icons.Filled.FactCheck: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.FactCheck. 
+18:35:04.500
+Backend
+Log
+ w: file:///app/applet/app/src/main/java/com/example/ui/screens/LanguageSelectionScreen.kt:311:106 'val Icons.Filled.VolumeUp: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.VolumeUp. 
+18:35:04.500
+Backend
+Log
+ w: file:///app/applet/app/src/main/java/com/example/ui/screens/LanguageSelectionScreen.kt:342:96 'val Icons.Filled.VolumeUp: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.VolumeUp. 
+18:35:04.500
+Backend
+Log
+ w: file:///app/applet/app/src/main/java/com/example/ui/screens/WelcomeHomeScreen.kt:302:72 'val Icons.Filled.VolumeUp: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.VolumeUp. 
+18:35:07.130
+Backend
+Log
+ > Task :app:processDebugJavaRes 
+18:35:13.199
+Backend
+Log
+ > Task :app:mergeDebugJavaResource 
+18:35:14.157
+Backend
+Log
+ > Task :app:compileDebugJavaWithJavac 
+18:35:16.661
+Backend
+Log
+ > Task :app:dexBuilderDebug 
+18:35:16.962
+Backend
+Log
+ > Task :app:mergeProjectDexDebug 
+18:35:18.133
+Backend
+Log
+ > Task :app:packageDebug 
+18:35:18.133
+Backend
+Log
+ > Task :app:assembleDebug 
+18:35:18.133
+Backend
+Log
+ > Task :app:createDebugApkListingFileRedirect 
+18:35:18.133
+Backend
+Log
+ [Incubating] Problems report is available at: file:///app/applet/build/reports/problems/problems-report.html 
+18:35:18.133
+Backend
+Log
+ BUILD SUCCESSFUL in 3m 37s 
+18:35:18.133
+Backend
+Log
+ 38 actionable tasks: 38 executed 
+18:35:18.133
+Backend
+Log
+ Configuration cache entry stored. 
+18:35:18.533
+Backend
+Log
+ Build successful. 
+18:35:20.083
+Android
+Debug
+ 11-29 13:04:58.289 5619 D/EGL_emulation: app_time_stats: avg=5.90ms min=1.22ms max=16.77ms count=58 
+18:35:20.083
+Android
+Debug
+ 11-29 13:04:59.297 5619 D/EGL_emulation: app_time_stats: avg=6.70ms min=1.17ms max=12.57ms count=60 
+18:35:20.083
+Android
+Debug
+ 11-29 13:05:00.314 5619 D/EGL_emulation: app_time_stats: avg=4.74ms min=0.73ms max=13.70ms count=58 
+18:35:20.083
+Android
+Debug
+ 11-29 13:05:01.320 5619 D/EGL_emulation: app_time_stats: avg=4.86ms min=1.01ms max=15.92ms count=59 
+18:35:20.083
+Android
+Debug
+ 11-29 13:05:02.322 5619 D/EGL_emulation: app_time_stats: avg=2.80ms min=0.64ms max=12.28ms count=60 
+18:35:20.083
+Android
+Debug
+ 11-29 13:05:03.322 5619 D/EGL_emulation: app_time_stats: avg=4.33ms min=0.77ms max=17.11ms count=59 
+18:35:20.083
+Android
+Debug
+ 11-29 13:05:04.338 5619 D/EGL_emulation: app_time_stats: avg=6.80ms min=0.68ms max=13.56ms count=60 
+18:35:20.083
+Android
+Debug
+ 11-29 13:05:05.348 5619 D/EGL_emulation: app_time_stats: avg=4.22ms min=0.82ms max=13.18ms count=59 
+18:35:20.083
+Android
+Debug
+ 11-29 13:05:06.352 5619 D/EGL_emulation: app_time_stats: avg=5.07ms min=0.69ms max=11.72ms count=59 
+18:35:20.083
+Android
+Debug
+ 11-29 13:05:07.365 5619 D/EGL_emulation: app_time_stats: avg=6.93ms min=0.73ms max=17.93ms count=59 
+18:35:20.083
+Android
+Debug
+ 11-29 13:05:08.373 5619 D/EGL_emulation: app_time_stats: avg=4.04ms min=0.58ms max=17.92ms count=59 
+18:35:20.083
+Android
+Debug
+ 11-29 13:05:09.383 5619 D/EGL_emulation: app_time_stats: avg=8.82ms min=1.39ms max=15.96ms count=60 
+18:35:20.083
+Android
+Debug
+ 11-29 13:05:10.389 5619 D/EGL_emulation: app_time_stats: avg=4.31ms min=0.65ms max=13.17ms count=60 
+18:35:20.083
+Android
+Debug
+ 11-29 13:05:11.398 5619 D/EGL_emulation: app_time_stats: avg=4.68ms min=0.84ms max=12.62ms count=58 
+18:35:20.083
+Android
+Debug
+ 11-29 13:05:12.398 5619 D/EGL_emulation: app_time_stats: avg=5.44ms min=0.63ms max=16.13ms count=59 
+18:35:20.083
+Android
+Debug
+ 11-29 13:05:13.399 5619 D/EGL_emulation: app_time_stats: avg=6.52ms min=0.98ms max=16.16ms count=58 
+18:35:20.083
+Android
+Debug
+ 11-29 13:05:14.404 5619 D/EGL_emulation: app_time_stats: avg=6.74ms min=1.06ms max=13.49ms count=57 
+18:35:20.083
+Android
+Debug
+ 11-29 13:05:15.415 5619 D/EGL_emulation: app_time_stats: avg=6.00ms min=0.92ms max=12.94ms count=58 
+18:35:20.083
+Android
+Debug
+ 11-29 13:05:16.421 5619 D/EGL_emulation: app_time_stats: avg=5.93ms min=0.85ms max=12.98ms count=56 
+18:35:20.083
+Android
+Debug
+ 11-29 13:05:17.438 5619 D/EGL_emulation: app_time_stats: avg=5.89ms min=0.98ms max=16.44ms count=57 
