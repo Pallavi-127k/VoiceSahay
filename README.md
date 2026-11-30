@@ -1,22 +1,52 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# VoiceSahay
 
-# Run and deploy your AI Studio app
+**Voice-first AI assistant for helping people fill physical forms in their native language.**
 
-This contains everything you need to run your app locally.
+VoiceSahay helps low-literacy users, elderly people, rural communities, and regional-language speakers understand and complete physical forms through voice-guided assistance.
 
-View your app in AI Studio: https://ai.studio/apps/5c395da2-3a61-426c-879b-096668edd298
+## Features
 
-## Run Locally
+- Voice-guided form filling
+- Form scanning and OCR
+- AI-powered form field explanation
+- Regional language assistance
+- Speech recognition and text-to-speech
+- Review answers before submission
+- Privacy consent and secure session handling
 
-**Prerequisites:**  [Android Studio](https://developer.android.com/studio)
+## Tech Stack
 
+- Kotlin
+- Jetpack Compose
+- Firebase
+- Firestore
+- AI
+- OCR
+- Android
 
-1. Open Android Studio
-2. Select **Open** and choose the directory containing this project
-3. Allow Android Studio to fix any incompatibilities as it imports the project.
-4. Create a file named `.env` in the project directory and set `GEMINI_API_KEY` in that file to your Gemini API key (see `.env.example` for an example)
-5. Remove this line from the app's `build.gradle.kts` file: `signingConfig = signingConfigs.getByName("debugConfig")`
-6. Run the app on an emulator or physical device
-7. If you have already published your app in AI Studio, please [request upload key reset](https://support.google.com/googleplay/android-developer/answer/9842756#zippy=%2Crequest-an-upload-key-reset) in Google Play Console.
+## Project Setup
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Pallavi-127k/VoiceSahay.git
+   ```
+2. Open the project in Android Studio.
+3. Configure Firebase according to the project setup.
+4. Build and run the application on an Android device.
+
+## Download APK
+
+The Android APK can be downloaded from the repository's Releases section when a release is published.
+
+## Problem
+
+Many people struggle to understand official forms because of language barriers, literacy challenges, or complicated terminology.
+
+## Solution
+
+VoiceSahay provides a voice-first experience that explains form fields and guides users step-by-step in their preferred language.
+
+## Team
+
+Developed for a hackathon project.
+
