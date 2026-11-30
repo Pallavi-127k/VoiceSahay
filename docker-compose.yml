@@ -1,4 +1,14 @@
+
 services:
+  voicesahay-web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    container_name: voicesahay-web
+    ports:
+      - "3000:80"
+    restart: unless-stopped
+
   voicesahay-android:
     build:
       context: .
@@ -9,3 +19,5 @@ services:
       - ./docker-config/local.properties:/workspace/local.properties
     working_dir: /workspace
     command: ./gradlew assembleDebug
+    profiles:
+      - android-build

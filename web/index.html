@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoiceSahay AI - Form Assistant</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --background: #f1f5f9;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #dbe3ed;
+    --success: #16a34a;
+    --danger: #dc2626;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.header {
+    background: linear-gradient(135deg, #1d4ed8, #4338ca);
+    color: white;
+    padding: 20px;
+}
+
+.header-inner {
+    max-width: 1400px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.brand h1 {
+    margin: 0;
+    font-size: 27px;
+}
+
+.brand p {
+    margin: 6px 0 0;
+    opacity: 0.85;
+}
+
+.language-select {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 10px;
+    background: white;
+    color: #1e293b;
+}
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 22px;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.upload-area {
+    border: 2px dashed #93c5fd;
+    background: #eff6ff;
+    border-radius: 14px;
+    padding: 28px;
+    text-align: center;
+}
+
+.upload-icon {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.upload-area h2 {
+    margin: 8px 0;
+}
+
+.upload-area p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.primary-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-weight: bold;
+}
+
+.primary-btn:hover {
+    background: var(--primary-dark);
+}
+
+.secondary-btn {
+    background: #e2e8f0;
+    color: #1e293b;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 16px;
+    font-weight: bold;
+}
+
+.success-btn {
+    background: #16a34a;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-weight: bold;
+}
+
+.danger-btn {
+    background: #fee2e2;
+    color: #991b1b;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 14px;
+}
+
+.status {
+    display: none;
+    padding: 13px 16px;
+    border-radius: 10px;
+    margin: 16px 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.status.info {
+    display: block;
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.status.success {
+    display: block;
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status.error {
+    display: block;
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.status.warning {
+    display: block;
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.main-grid {
+    display: grid;
+    grid-template-columns: minmax(320px, 1fr) minmax(320px, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.form-panel {
+    min-width: 0;
+}
+
+.form-image-wrapper {
+    position: relative;
+    display: none;
+    width: 100%;
+    margin-top: 14px;
+    border: 1px solid #cbd5e1;
+    background: #e5e7eb;
+    overflow: hidden;
+}
+
+.form-image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.highlight {
+    position: absolute;
+    border: 3px solid #2563eb;
+    background: rgba(59, 130, 246, 0.19);
+    box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.06);
+    border-radius: 5px;
+    transition: all 0.2s ease;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.highlight-label {
+    position: absolute;
+    top: -27px;
+    left: -3px;
+    padding: 4px 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 12px;
+    border-radius: 4px;
+    white-space: nowrap;
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.answer-overlay {
+    position: absolute;
+    z-index: 6;
+    padding: 2px 5px;
+    color: #111827;
+    font-weight: bold;
+    font-size: 12px;
+    background: rgba(255, 255, 255, 0.82);
+    border-radius: 2px;
+    overflow: hidden;
+    pointer-events: none;
+    word-break: break-word;
+}
+
+.pdf-preview {
+    width: 100%;
+    height: 750px;
+    border: none;
+    display: none;
+}
+
+.question-panel {
+    position: sticky;
+    top: 15px;
+}
+
+.progress-bar {
+    height: 10px;
+    width: 100%;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2563eb, #4f46e5);
+    width: 0%;
+    transition: width 0.3s;
+}
+
+.progress-text {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.question-number {
+    color: #2563eb;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.question {
+    font-size: 23px;
+    font-weight: bold;
+    line-height: 1.5;
+    margin: 15px 0;
+}
+
+.field-label {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.answer-input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    margin: 12px 0;
+    outline: none;
+}
+
+.answer-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+textarea.answer-input {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.options-list {
+    display: grid;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.option-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.option-item input {
+    width: 18px;
+    height: 18px;
+}
+
+.voice-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.voice-btn {
+    border: none;
+    border-radius: 10px;
+    padding: 11px 15px;
+    background: #ede9fe;
+    color: #5b21b6;
+    font-weight: bold;
+}
+
+.voice-btn.listening {
+    background: #fee2e2;
+    color: #b91c1c;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: 0.5; }
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.navigation-right {
+    display: flex;
+    gap: 10px;
+}
+
+.review-section {
+    display: none;
+}
+
+.review-item {
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+}
+
+.review-item strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.review-answer {
+    color: #166534;
+    overflow-wrap: anywhere;
+}
+
+.footer-note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.file-name {
+    font-weight: bold;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+.small {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+@media (max-width: 850px) {
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .question-panel {
+        position: static;
+    }
+
+    .container {
+        padding: 12px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .question {
+        font-size: 20px;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+    }
+
+    .header,
+    .upload-card,
+    .question-panel,
+    .status,
+    .footer-note,
+    .review-section,
+    .no-print {
+        display: none !important;
+    }
+
+    .container {
+        max-width: none;
+        padding: 0;
+    }
+
+    .main-grid {
+        display: block;
+    }
+
+    .form-panel {
+        border: none;
+        padding: 0;
+    }
+
+    .form-image-wrapper {
+        display: block !important;
+        border: none;
+        overflow: visible;
+    }
+
+    .highlight {
+        display: none !important;
+    }
+
+    .answer-overlay {
+        background: transparent;
+        color: black;
+        font-size: 10pt;
+        border-bottom: 1px solid black;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <div class="brand">
+            <h1>🎙️ VoiceSahay AI</h1>
+            <p>Your voice-guided assistant for physical forms</p>
+        </div>
+
+        <select id="languageSelect" class="language-select">
+            <option value="English">English</option>
+            <option value="Hindi">हिन्दी</option>
+            <option value="Kannada">ಕನ್ನಡ</option>
+            <option value="Telugu">తెలుగు</option>
+            <option value="Tamil">தமிழ்</option>
+        </select>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- UPLOAD -->
+    <section class="card upload-card" id="uploadCard">
+
+        <div class="upload-area">
+            <div class="upload-icon">📄</div>
+
+            <h2>Upload your physical form</h2>
+
+            <p>
+                Upload a clear photo or scanned image of your form.
+                VoiceSahay AI will identify the fields and guide you one question at a time.
+            </p>
+
+            <input
+                type="file"
+                id="formFile"
+                accept="image/*,.pdf"
+                hidden
+            >
+
+            <button
+                class="primary-btn"
+                onclick="document.getElementById('formFile').click()"
+            >
+                📷 Choose Form Image / PDF
+            </button>
+
+            <div class="file-name" id="fileName"></div>
+
+            <div style="margin-top:18px">
+                <button
+                    class="primary-btn"
+                    id="analyzeBtn"
+                    disabled
+                    onclick="analyzeForm()"
+                >
+                    ✨ Analyze Form with AI
+                </button>
+            </div>
+        </div>
+
+    </section>
+
+    <div id="status" class="status"></div>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="main-grid" id="workspace" style="display:none">
+
+        <!-- FORM DISPLAY -->
+        <section class="card form-panel">
+
+            <h2>📑 Your Original Form</h2>
+
+            <p class="small">
+                The blue box shows the field currently being filled.
+            </p>
+
+            <div class="form-image-wrapper" id="formImageWrapper">
+
+                <img
+                    id="formImage"
+                    class="form-image"
+                    alt="Uploaded original form"
+                >
+
+                <div id="highlight" class="highlight" style="display:none">
+                    <div id="highlightLabel" class="highlight-label"></div>
+                </div>
+
+                <div id="answerOverlay" class="answer-overlay" style="display:none"></div>
+
+            </div>
+
+            <iframe id="pdfPreview" class="pdf-preview"></iframe>
+
+            <div class="navigation no-print" style="margin-top:15px">
+                <button class="secondary-btn" onclick="changeFile()">
+                    ↩ Upload another form
+                </button>
+
+                <button class="secondary-btn" onclick="window.print()">
+                    🖨️ Print Preview
+                </button>
+            </div>
+
+        </section>
+
+        <!-- QUESTION -->
+        <section class="card question-panel" id="questionPanel">
+
+            <h2>🗣️ Voice Assistant</h2>
+
+            <div class="progress-text" id="progressText"></div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="question-number" id="questionNumber"></div>
+
+            <div class="question" id="questionText"></div>
+
+            <div class="field-label" id="fieldLabel"></div>
+
+            <div id="answerContainer"></div>
+
+            <div class="voice-row">
+                <button class="voice-btn" id="voiceBtn" onclick="startVoiceInput()">
+                    🎤 Speak Answer
+                </button>
+
+                <button class="secondary-btn" onclick="speakQuestion()">
+                    🔊 Read Question
+                </button>
+            </div>
+
+            <div class="small" id="voiceStatus"></div>
+
+            <div class="navigation">
+
+                <button class="secondary-btn" id="backBtn" onclick="previousField()">
+                    ← Previous
+                </button>
+
+                <div class="navigation-right">
+
+                    <button class="secondary-btn" id="skipBtn" onclick="skipField()">
+                        Skip
+                    </button>
+
+                    <button class="success-btn" id="confirmBtn" onclick="confirmAnswer()">
+                        Confirm & Next →
+                    </button>
+
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- REVIEW -->
+    <section class="card review-section" id="reviewSection">
+
+        <h2>✅ Review Your Answers</h2>
+
+        <p>
+            Check all your answers before finishing.
+            You can go back and correct anything.
+        </p>
+
+        <div id="reviewList"></div>
+
+        <div class="navigation">
+
+            <button class="secondary-btn" onclick="returnToQuestions()">
+                ← Edit Answers
+            </button>
+
+            <div class="navigation-right">
+
+                <button class="secondary-btn" onclick="downloadAnswers()">
+                    ⬇ Download Answers
+                </button>
+
+                <button class="primary-btn" onclick="window.print()">
+                    🖨️ Print Form
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<div class="footer-note">
+    VoiceSahay AI · Helping people complete forms independently
+</div>
+
+<script>
+/* ==========================================================
+   CONFIGURATION
+========================================================== */
+
+const API_URL = "http://127.0.0.1:8000/api/analyze-form";
+
+const languageSpeechCodes = {
+    English: "en-IN",
+    Hindi: "hi-IN",
+    Kannada: "kn-IN",
+    Telugu: "te-IN",
+    Tamil: "ta-IN"
+};
+
+let selectedFile = null;
+let formImageUrl = null;
+let pdfUrl = null;
+
+let fields = [];
+let answers = {};
+
+let currentIndex = 0;
+let analysisData = null;
+
+let recognition = null;
+let isListening = false;
+
+
+/* ==========================================================
+   ELEMENTS
+========================================================== */
+
+const fileInput = document.getElementById("formFile");
+const analyzeBtn = document.getElementById("analyzeBtn");
+const fileName = document.getElementById("fileName");
+const statusBox = document.getElementById("status");
+
+const workspace = document.getElementById("workspace");
+
+const formImage = document.getElementById("formImage");
+const formImageWrapper = document.getElementById("formImageWrapper");
+const pdfPreview = document.getElementById("pdfPreview");
+
+const highlight = document.getElementById("highlight");
+const highlightLabel = document.getElementById("highlightLabel");
+const answerOverlay = document.getElementById("answerOverlay");
+
+const questionText = document.getElementById("questionText");
+const questionNumber = document.getElementById("questionNumber");
+const fieldLabel = document.getElementById("fieldLabel");
+const answerContainer = document.getElementById("answerContainer");
+
+const progressText = document.getElementById("progressText");
+const progressFill = document.getElementById("progressFill");
+
+const voiceBtn = document.getElementById("voiceBtn");
+const voiceStatus = document.getElementById("voiceStatus");
+
+const backBtn = document.getElementById("backBtn");
+const skipBtn = document.getElementById("skipBtn");
+const confirmBtn = document.getElementById("confirmBtn");
+
+const reviewSection = document.getElementById("reviewSection");
+const reviewList = document.getElementById("reviewList");
+
+
+/* ==========================================================
+   FILE SELECTION
+========================================================== */
+
+fileInput.addEventListener("change", function() {
+
+    selectedFile = this.files[0];
+
+    if (!selectedFile) {
+        return;
+    }
+
+    fileName.textContent = "Selected: " + selectedFile.name;
+
+    analyzeBtn.disabled = false;
+
+    hideStatus();
+
+    // Clear previous URLs
+    if (formImageUrl) {
+        URL.revokeObjectURL(formImageUrl);
+    }
+
+    if (pdfUrl) {
+        URL.revokeObjectURL(pdfUrl);
+    }
+
+    formImageUrl = null;
+    pdfUrl = null;
+
+    const isPdf = selectedFile.type === "application/pdf";
+
+    if (isPdf) {
+
+        pdfUrl = URL.createObjectURL(selectedFile);
+
+        pdfPreview.src = pdfUrl;
+        pdfPreview.style.display = "block";
+
+        formImageWrapper.style.display = "none";
+
+    } else {
+
+        formImageUrl = URL.createObjectURL(selectedFile);
+
+        formImage.src = formImageUrl;
+
+        formImageWrapper.style.display = "block";
+        pdfPreview.style.display = "none";
+
+        highlight.style.display = "none";
+        answerOverlay.style.display = "none";
+    }
+
+});
+
+
+/* ==========================================================
+   STATUS MESSAGE
+========================================================== */
+
+function showStatus(message, type = "info") {
+
+    statusBox.className = "status " + type;
+
+    statusBox.textContent = message;
+
+    statusBox.style.display = "block";
+}
+
+function hideStatus() {
+
+    statusBox.className = "status";
+
+    statusBox.textContent = "";
+
+    statusBox.style.display = "none";
+}
+
+
+/* ==========================================================
+   ANALYZE FORM
+========================================================== */
+
+async function analyzeForm() {
+
+    if (!selectedFile) {
+        showStatus("Please select a form first.", "warning");
+        return;
+    }
+
+    analyzeBtn.disabled = true;
+
+    analyzeBtn.textContent = "⏳ AI is analyzing your form...";
+
+    showStatus(
+        "Please wait. AI is identifying the fields on your actual form.",
+        "info"
+    );
+
+    try {
+
+        const formData = new FormData();
+
+        formData.append("file", selectedFile);
+
+        formData.append(
+            "language",
+            document.getElementById("languageSelect").value
+        );
+
+        const response = await fetch(API_URL, {
+            method: "POST",
+            body: formData
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.detail || data.message || "Form analysis failed."
+            );
+        }
+
+        if (!data.success || !data.analysis) {
+            throw new Error("The AI returned an invalid response.");
+        }
+
+        analysisData = data.analysis;
+
+        fields = analysisData.fields || [];
+
+        if (!fields.length) {
+            throw new Error("AI did not detect any fields.");
+        }
+
+        answers = {};
+
+        currentIndex = 0;
+
+        showStatus(
+            "Form analyzed successfully! Detected " +
+            fields.length +
+            " fields. Let's fill it one question at a time.",
+            "success"
+        );
+
+        workspace.style.display = "grid";
+
+        document.getElementById("uploadCard").style.display = "none";
+
+        reviewSection.style.display = "none";
+
+        if (selectedFile.type === "application/pdf") {
+
+            pdfPreview.style.display = "block";
+            formImageWrapper.style.display = "none";
+
+            showStatus(
+                "PDF analyzed. Question flow is ready. Image-coordinate highlighting currently works best with image uploads (JPG/PNG).",
+                "warning"
+            );
+
+        } else {
+
+            formImageWrapper.style.display = "block";
+            pdfPreview.style.display = "none";
+        }
+
+        renderCurrentQuestion();
+
+    } catch (error) {
+
+        console.error(error);
+
+        showStatus(
+            "Error: " + error.message +
+            "\n\nMake sure the backend is running in another terminal.",
+            "error"
+        );
+
+    } finally {
+
+        analyzeBtn.disabled = false;
+
+        analyzeBtn.textContent = "✨ Analyze Form with AI";
+    }
+
+}
+
+
+/* ==========================================================
+   QUESTION RENDERING
+========================================================== */
+
+function renderCurrentQuestion() {
+
+    if (currentIndex >= fields.length) {
+
+        showReview();
+
+        return;
+    }
+
+    reviewSection.style.display = "none";
+
+    document.getElementById("questionPanel").style.display = "block";
+
+    const field = fields[currentIndex];
+
+    const currentAnswer = answers[field.id] ?? "";
+
+    questionNumber.textContent =
+        "Question " + (currentIndex + 1) + " of " + fields.length;
+
+    progressText.textContent =
+        "Progress: " + currentIndex + " of " + fields.length + " completed";
+
+    progressFill.style.width =
+        ((currentIndex / fields.length) * 100) + "%";
+
+    questionText.textContent =
+        field.question || field.label || "Please provide your answer.";
+
+    fieldLabel.textContent =
+        "Form field: " + (field.label || "");
+
+    backBtn.disabled = currentIndex === 0;
+
+    skipBtn.style.display =
+        field.required ? "none" : "inline-block";
+
+    confirmBtn.textContent =
+        currentIndex === fields.length - 1
+        ? "Confirm & Review ✓"
+        : "Confirm & Next →";
+
+    renderAnswerInput(field, currentAnswer);
+
+    updateHighlight(field, currentAnswer);
+
+    hideStatus();
+
+}
+
+
+/* ==========================================================
+   ANSWER INPUT
+========================================================== */
+
+function renderAnswerInput(field, currentAnswer) {
+
+    answerContainer.innerHTML = "";
+
+    const type = (field.field_type || "text").toLowerCase();
+
+    // Checkboxes / selectable options
+    if (
+        type === "checkbox" ||
+        type === "radio" ||
+        (field.options && field.options.length > 0)
+    ) {
+
+        const options = field.options || [];
+
+        const isMultiple = type === "checkbox";
+
+        const selectedValues = Array.isArray(currentAnswer)
+            ? currentAnswer
+            : currentAnswer
+                ? [currentAnswer]
+                : [];
+
+        const optionsContainer = document.createElement("div");
+
+        optionsContainer.className = "options-list";
+
+        options.forEach(function(option, index) {
+
+            const label = document.createElement("label");
+
+            label.className = "option-item";
+
+            const input = document.createElement("input");
+
+            input.type = isMultiple ? "checkbox" : "radio";
+
+            input.name = "formOptions";
+
+            input.value = option;
+
+            input.checked = selectedValues.includes(option);
+
+            input.addEventListener("change", function() {
+
+                let values;
+
+                if (isMultiple) {
+
+                    values = Array.from(
+                        optionsContainer.querySelectorAll("input:checked")
+                    ).map(input => input.value);
+
+                } else {
+
+                    values = this.checked ? [this.value] : [];
+                }
+
+                answers[field.id] = isMultiple ? values : (values[0] || "");
+
+                updateHighlight(field, answers[field.id]);
+
+            });
+
+            label.appendChild(input);
+
+            const text = document.createElement("span");
+
+            text.textContent = option;
+
+            label.appendChild(text);
+
+            optionsContainer.appendChild(label);
+
+        });
+
+        answerContainer.appendChild(optionsContainer);
+
+        if (field.notes) {
+
+            const notes = document.createElement("p");
+
+            notes.className = "small";
+
+            notes.textContent = field.notes;
+
+            answerContainer.appendChild(notes);
+        }
+
+        return;
+    }
+
+    // Normal text input
+    let input;
+
+    if (
+        type === "address" ||
+        type === "textarea" ||
+        type === "signature"
+    ) {
+
+        input = document.createElement("textarea");
+
+        input.className = "answer-input";
+
+        input.placeholder =
+            type === "signature"
+            ? "Enter signature name or mark for now..."
+            : "Type your answer here...";
+
+    } else {
+
+        input = document.createElement("input");
+
+        input.className = "answer-input";
+
+        if (type === "number") {
+            input.type = "number";
+        } else if (type === "date") {
+            input.type = "date";
+        } else if (type === "phone") {
+            input.type = "tel";
+        } else {
+            input.type = "text";
+        }
+
+        input.placeholder = "Type your answer here...";
+    }
+
+    input.value = currentAnswer || "";
+
+    input.id = "answerInput";
+
+    input.addEventListener("input", function() {
+
+        answers[field.id] = this.value;
+
+        updateHighlight(field, this.value);
+
+    });
+
+    answerContainer.appendChild(input);
+
+    setTimeout(function() {
+        input.focus();
+    }, 100);
+
+}
+
+
+/* ==========================================================
+   FIELD HIGHLIGHTING
+========================================================== */
+
+function updateHighlight(field, answer) {
+
+    if (selectedFile && selectedFile.type === "application/pdf") {
+        return;
+    }
+
+    if (!formImage.complete || !formImage.naturalWidth) {
+        return;
+    }
+
+    const area = field.answer_area;
+
+    if (!area) {
+        highlight.style.display = "none";
+        answerOverlay.style.display = "none";
+        return;
+    }
+
+    // Coordinates are assumed to be normalized 0-1000 by the backend.
+    // Convert to percentages.
+    const x = Number(area.x || 0) / 10;
+    const y = Number(area.y || 0) / 10;
+    const width = Number(area.width || 0) / 10;
+    const height = Number(area.height || 0) / 10;
+
+    highlight.style.left = x + "%";
+    highlight.style.top = y + "%";
+    highlight.style.width = width + "%";
+    highlight.style.height = height + "%";
+
+    highlight.style.display = "block";
+
+    highlightLabel.textContent =
+        field.label || "Current field";
+
+    answerOverlay.style.left = x + "%";
+    answerOverlay.style.top = y + "%";
+    answerOverlay.style.width = width + "%";
+    answerOverlay.style.height = height + "%";
+
+    const answerText = Array.isArray(answer)
+        ? answer.join(", ")
+        : String(answer || "");
+
+    answerOverlay.textContent = answerText;
+
+    answerOverlay.style.display =
+        answerText.trim()
+        ? "block"
+        : "none";
+
+}
+
+
+/* ==========================================================
+   CONFIRM ANSWER
+========================================================== */
+
+function confirmAnswer() {
+
+    const field = fields[currentIndex];
+
+    let answer = answers[field.id];
+
+    if (answer === undefined || answer === null) {
+        answer = "";
+    }
+
+    if (Array.isArray(answer)) {
+        answer = answer.join(", ");
+    }
+
+    answer = String(answer).trim();
+
+    if (field.required && !answer) {
+
+        showStatus(
+            "This field is required. Please provide an answer before continuing.",
+            "warning"
+        );
+
+        return;
+    }
+
+    answers[field.id] = answer;
+
+    currentIndex++;
+
+    renderCurrentQuestion();
+
+}
+
+
+/* ==========================================================
+   SKIP OPTIONAL FIELD
+========================================================== */
+
+function skipField() {
+
+    const field = fields[currentIndex];
+
+    if (field.required) {
+
+        showStatus(
+            "This field is required and cannot be skipped.",
+            "warning"
+        );
+
+        return;
+    }
+
+    if (answers[field.id] === undefined) {
+        answers[field.id] = "";
+    }
+
+    currentIndex++;
+
+    renderCurrentQuestion();
+
+}
+
+
+/* ==========================================================
+   PREVIOUS QUESTION
+========================================================== */
+
+function previousField() {
+
+    if (currentIndex > 0) {
+
+        currentIndex--;
+
+        renderCurrentQuestion();
+
+    }
+
+}
+
+
+/* ==========================================================
+   VOICE INPUT
+========================================================== */
+
+function startVoiceInput() {
+
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+
+        showStatus(
+            "Voice recognition is not supported in this browser. Please use Chrome or Edge, or type your answer.",
+            "warning"
+        );
+
+        return;
+    }
+
+    if (isListening && recognition) {
+
+        recognition.stop();
+
+        return;
+    }
+
+    recognition = new SpeechRecognition();
+
+    recognition.lang =
+        languageSpeechCodes[
+            document.getElementById("languageSelect").value
+        ] || "en-IN";
+
+    recognition.continuous = false;
+
+    recognition.interimResults = true;
+
+    recognition.maxAlternatives = 1;
+
+    recognition.onstart = function() {
+
+        isListening = true;
+
+        voiceBtn.classList.add("listening");
+
+        voiceBtn.textContent = "🔴 Listening... Click to Stop";
+
+        voiceStatus.textContent =
+            "Speak now. Your answer will appear in the input.";
+
+    };
+
+    recognition.onresult = function(event) {
+
+        let finalTranscript = "";
+
+        let interimTranscript = "";
+
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+
+            const transcript = event.results[i][0].transcript;
+
+            if (event.results[i].isFinal) {
+
+                finalTranscript += transcript;
+
+            } else {
+
+                interimTranscript += transcript;
+            }
+
+        }
+
+        const field = fields[currentIndex];
+
+        if (finalTranscript) {
+
+            answers[field.id] = finalTranscript.trim();
+
+            const input = document.getElementById("answerInput");
+
+            if (input) {
+                input.value = finalTranscript.trim();
+            }
+
+            updateHighlight(field, finalTranscript.trim());
+
+        }
+
+        voiceStatus.textContent =
+            finalTranscript || interimTranscript || "Listening...";
+
+    };
+
+    recognition.onerror = function(event) {
+
+        console.error("Voice recognition error:", event.error);
+
+        voiceStatus.textContent =
+            "Voice error: " + event.error +
+            ". You can type the answer instead.";
+
+    };
+
+    recognition.onend = function() {
+
+        isListening = false;
+
+        voiceBtn.classList.remove("listening");
+
+        voiceBtn.textContent = "🎤 Speak Answer";
+
+    };
+
+    recognition.start();
+
+}
+
+
+/* ==========================================================
+   SPEAK QUESTION
+========================================================== */
+
+function speakQuestion() {
+
+    if (!("speechSynthesis" in window)) {
+
+        showStatus(
+            "Speech playback is not supported by this browser.",
+            "warning"
+        );
+
+        return;
+    }
+
+    speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(
+        questionText.textContent
+    );
+
+    utterance.lang =
+        languageSpeechCodes[
+            document.getElementById("languageSelect").value
+        ] || "en-IN";
+
+    utterance.rate = 0.9;
+
+    speechSynthesis.speak(utterance);
+
+}
+
+
+/* ==========================================================
+   REVIEW
+========================================================== */
+
+function showReview() {
+
+    document.getElementById("questionPanel").style.display = "none";
+
+    reviewSection.style.display = "block";
+
+    progressFill.style.width = "100%";
+
+    progressText.textContent =
+        "All " + fields.length + " fields reviewed";
+
+    reviewList.innerHTML = "";
+
+    fields.forEach(function(field, index) {
+
+        const item = document.createElement("div");
+
+        item.className = "review-item";
+
+        const label = document.createElement("strong");
+
+        label.textContent =
+            (index + 1) + ". " + (field.label || field.question);
+
+        item.appendChild(label);
+
+        const answer = document.createElement("div");
+
+        answer.className = "review-answer";
+
+        let answerValue = answers[field.id] || "";
+
+        if (Array.isArray(answerValue)) {
+            answerValue = answerValue.join(", ");
+        }
+
+        answer.textContent =
+            answerValue || "(Not answered)";
+
+        item.appendChild(answer);
+
+        const editButton = document.createElement("button");
+
+        editButton.className = "secondary-btn";
+
+        editButton.style.marginTop = "8px";
+
+        editButton.textContent = "✏️ Edit";
+
+        editButton.onclick = function() {
+
+            currentIndex = index;
+
+            reviewSection.style.display = "none";
+
+            renderCurrentQuestion();
+
+        };
+
+        item.appendChild(editButton);
+
+        reviewList.appendChild(item);
+
+    });
+
+    showStatus(
+        "You have completed all detected questions. Review your answers below.",
+        "success"
+    );
+
+}
+
+
+/* ==========================================================
+   RETURN TO QUESTIONS
+========================================================== */
+
+function returnToQuestions() {
+
+    reviewSection.style.display = "none";
+
+    document.getElementById("questionPanel").style.display = "block";
+
+    currentIndex = 0;
+
+    renderCurrentQuestion();
+
+}
+
+
+/* ==========================================================
+   DOWNLOAD ANSWERS
+========================================================== */
+
+function downloadAnswers() {
+
+    const exportData = {
+        application: "VoiceSahay AI",
+        form_title: analysisData.document_title || "",
+        selected_language:
+            document.getElementById("languageSelect").value,
+        answers: fields.map(function(field) {
+
+            return {
+                field_id: field.id,
+                label: field.label,
+                question: field.question,
+                answer: answers[field.id] || "",
+                required: field.required
+            };
+
+        })
+    };
+
+    const blob = new Blob(
+        [JSON.stringify(exportData, null, 2)],
+        { type: "application/json" }
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.download = "voicesahay_completed_answers.json";
+
+    link.click();
+
+    URL.revokeObjectURL(url);
+
+}
+
+
+/* ==========================================================
+   CHANGE FORM
+========================================================== */
+
+function changeFile() {
+
+    workspace.style.display = "none";
+
+    reviewSection.style.display = "none";
+
+    document.getElementById("questionPanel").style.display = "block";
+
+    document.getElementById("uploadCard").style.display = "block";
+
+    selectedFile = null;
+
+    fields = [];
+
+    answers = {};
+
+    analysisData = null;
+
+    currentIndex = 0;
+
+    fileInput.value = "";
+
+    fileName.textContent = "";
+
+    analyzeBtn.disabled = true;
+
+    hideStatus();
+
+    highlight.style.display = "none";
+
+    answerOverlay.style.display = "none";
+
+    formImageWrapper.style.display = "none";
+
+    pdfPreview.style.display = "none";
+
+}
+
+
+/* ==========================================================
+   IMAGE LOAD
+========================================================== */
+
+formImage.onload = function() {
+
+    if (fields.length && currentIndex < fields.length) {
+
+        updateHighlight(
+            fields[currentIndex],
+            answers[fields[currentIndex].id] || ""
+        );
+
+    }
+
+};
+
+
+/* ==========================================================
+   STARTUP
+========================================================== */
+
+console.log("VoiceSahay AI frontend loaded.");
+
+</script>
+
+</body>
+</html>

@@ -46,3 +46,7 @@ google-services.json
 
 # Private credentials
 credentials/
+
+# Python cache
+__pycache__/
+*.py[cod]
